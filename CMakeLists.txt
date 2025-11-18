@@ -1,17 +1,19 @@
 cmake_minimum_required(VERSION 3.16)
-project(gravity_sim C)
+project(gravity_sim)
 
 set(CMAKE_C_STANDARD 11)
 
-# Find GMP using pkg-config
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(GMP REQUIRED gmp)
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake-modules")
 
-# Include headers
-include_directories(${GMP_INCLUDE_DIRS} ${CMAKE_CURRENT_SOURCE_DIR}/src)
+add_executable(${PROJECT_NAME} src/main.c)
+include_directories(src/)
 
-# Add executable
-add_executable(gravity_sim ${CMAKE_CURRENT_SOURCE_DIR}/src/main.c)
+# Static libraries
+add_library(libphysics STATIC src/physics.c)
+add_library(libvector3 STATIC src/vector3.c)
+target_link_libraries(${PROJECT_NAME} libphysics libvector3)
 
-# Link GMP
-target_link_libraries(gravity_sim ${GMP_LIBRARIES})
+# Dynamic system libraries
+find_package(MPFR REQUIRED)
+find_package(GMP REQUIRED)
+target_link_libraries(${PROJECT_NAME} ${MPFR_LIBRARIES} ${GMP_LIBRARIES})
