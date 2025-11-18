@@ -9,8 +9,9 @@ add_executable(${PROJECT_NAME} src/main.c)
 include_directories(src/)
 
 # Static libraries
+file(GLOB LIBVECTOR3_SRC "src/vector3/*.c")
 add_library(libphysics STATIC src/physics.c)
-add_library(libvector3 STATIC src/vector3.c)
+add_library(libvector3 STATIC ${LIBVECTOR3_SRC})
 target_link_libraries(${PROJECT_NAME} libphysics libvector3)
 
 # Dynamic system libraries
